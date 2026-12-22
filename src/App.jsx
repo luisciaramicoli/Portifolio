@@ -1,63 +1,51 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
 import Header from './components/Header';
 import Hero from './components/Hero';
-import About from './components/About';
 import Projects from './components/Projects';
+import About from './components/About';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import CustomCursor from './components/CustomCursor';
-import ScrollProgress from './components/ScrollProgress';
-import './App.css';
 
-const App = () => {
+export default function App() {
+  const [lenis, setLenis] = useState(null);
+
+  // Rolagem suave, desligada para quem prefere menos movimento.
   useEffect(() => {
-    // Inicializar Lenis para Scroll Suave
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      smoothTouch: false,
-      touchMultiplier: 2,
-      infinite: false,
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const l = new Lenis({ duration: 1.1, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+    let frame = requestAnimationFrame(function raf(t) {
+      l.raf(t);
+      frame = requestAnimationFrame(raf);
     });
-
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-
-    requestAnimationFrame(raf);
-
-    // Forçar o scroll para o topo ao recarregar
-    if ('scrollRestoration' in window.history) {
-      window.history.scrollRestoration = 'manual';
-    }
-    
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-
+    setLenis(l);
     return () => {
-      lenis.destroy();
+      cancelAnimationFrame(frame);
+      l.destroy();
+      setLenis(null);
     };
   }, []);
 
+  const scrollTo = useCallback((id) => {
+    const el = id === 'topo' ? 0 : document.getElementById(id);
+    if (el === null) return;
+    if (lenis) lenis.scrollTo(el, { offset: id === 'topo' ? 0 : -64, force: true });
+    else if (el === 0) window.scrollTo({ top: 0, behavior: 'smooth' });
+    else el.scrollIntoView({ behavior: 'smooth' });
+  }, [lenis]);
+
   return (
-    <div className="App">
-      <ScrollProgress />
-      <CustomCursor />
-      <Header />
+    <>
+      <a href="#projetos" className="skip">Pular para o conteúdo</a>
+      <Header scrollTo={scrollTo} lenis={lenis} />
       <main>
-        <Hero />
+        <Hero scrollTo={scrollTo} />
+        <Projects lenis={lenis} />
         <About />
-        <Projects />
         <Contact />
       </main>
-      <Footer />
-    </div>
+      <Footer scrollTo={scrollTo} />
+    </>
   );
-};
-
-export default App;
+}
