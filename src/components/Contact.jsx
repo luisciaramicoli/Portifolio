@@ -6,7 +6,7 @@ const LINKS = [
   { label: 'LinkedIn', value: 'luis-ciaramicoli', href: 'https://www.linkedin.com/in/luis-ciaramicoli/' },
   { label: 'GitHub', value: 'luisciaramicoli', href: 'https://github.com/luisciaramicoli' },
   { label: 'WhatsApp', value: '+55 (14) 99754-7353', href: 'https://wa.me/5514997547353' },
-  { label: 'Lattes', value: '1341430292224425', href: 'http://lattes.cnpq.br/1341430292224425' },
+  { label: 'Lattes', value: 'Currículo acadêmico', href: 'https://lattes.cnpq.br/1341430292224425' },
 ];
 
 export default function Contact() {

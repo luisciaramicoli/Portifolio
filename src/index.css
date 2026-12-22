@@ -10,7 +10,7 @@
   --line-strong: rgba(255, 255, 255, 0.16);
   --accent: #22c55e;
   --font: "Geist", "Inter", system-ui, -apple-system, sans-serif;
-  --col: 44rem;
+  --col: 72rem;
   --pad: clamp(1.25rem, 5vw, 2rem);
 }
 
@@ -118,8 +118,8 @@ dd {
 
 /* ---------- Tipografia ---------- */
 .h1 {
-  max-width: 20ch;
-  font-size: clamp(2rem, 5.2vw, 3rem);
+  max-width: 18ch;
+  font-size: clamp(2rem, 5.2vw, 4rem);
   line-height: 1.12;
   letter-spacing: -0.03em;
 }
@@ -136,9 +136,9 @@ dd {
 }
 
 .lead {
-  max-width: 36rem;
-  margin-top: 1.25rem;
-  font-size: 1.0625rem;
+  max-width: 38rem;
+  margin-top: 1.5rem;
+  font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
   color: var(--text-2);
 }
 
@@ -220,7 +220,7 @@ dd {
 }
 
 .nav.is-scrolled {
-  background: rgba(0, 0, 0, 0.82);
+  background: rgba(0, 0, 0, 0.92);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-color: var(--line);
@@ -247,7 +247,19 @@ dd {
 
 .nav-links {
   display: none;
+  align-items: center;
   gap: 1.5rem;
+}
+
+.nav-links a,
+.nav-cv {
+  align-items: center;
+  min-height: 44px;
+  line-height: 1;
+}
+
+.nav-links a {
+  display: flex;
 }
 
 .nav-links a,
@@ -452,6 +464,7 @@ html.menu-open body {
 }
 
 .project > p:not(.muted) {
+  max-width: 42rem;
   margin-top: 0.5rem;
   color: var(--text-2);
 }
@@ -659,6 +672,86 @@ html.menu-open body {
   font-size: 14px;
 }
 
+/* ---------- Desktop: título da seção à esquerda, conteúdo à direita ---------- */
+@media (min-width: 960px) {
+  .hero {
+    padding-bottom: 6rem;
+  }
+
+  .section {
+    padding-bottom: 7rem;
+  }
+
+  .section > .container {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr);
+    column-gap: 3rem;
+    padding-top: 4.5rem;
+  }
+
+  .section > .container > * {
+    grid-column: 2;
+  }
+
+  .section > .container > .h2 {
+    position: sticky;
+    top: 6.5rem;
+    grid-column: 1;
+    grid-row: 1 / span 20;
+    align-self: start;
+    margin-bottom: 0;
+  }
+
+  /* Projeto atual em destaque; os outros lado a lado */
+  .projects {
+    grid-template-columns: 1fr 1fr;
+    gap: 4.5rem 2.5rem;
+  }
+
+  .project:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .project:first-child .project-head h3 {
+    font-size: 1.375rem;
+    letter-spacing: -0.02em;
+  }
+
+  .project:not(:first-child) figure img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .project:not(:first-child) .project-head {
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .h3 {
+    margin-top: 5rem;
+  }
+
+  .timeline li {
+    grid-template-columns: 5rem 1fr;
+    padding: 1.15rem 0;
+  }
+
+  .tools {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .email-row {
+    margin-bottom: 2.5rem;
+  }
+
+  .email {
+    font-size: 2rem;
+  }
+
+  .rows a {
+    min-height: 56px;
+  }
+}
+
 /* ---------- Movimento ---------- */
 @keyframes rise {
   from {
@@ -705,11 +798,15 @@ html.menu-open body {
   }
 
   .section {
-    padding-bottom: 4rem;
+    padding-bottom: 2.5rem;
   }
 
   .section > .container {
-    padding-top: 3rem;
+    padding-top: 2.75rem;
+  }
+
+  .email-row {
+    margin-bottom: 1.25rem;
   }
 
   .h2 {
