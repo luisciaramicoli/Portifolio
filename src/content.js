@@ -68,7 +68,7 @@ export const PROJECTS = [
     description:
       'Plataforma que tria artigos, extrai metadados e analisa citações, para que pesquisadores montem revisões sistemáticas sem ler tudo à mão.',
     deliverables: [
-      'Busca semântica (RAG) com Gemini API e Pinecone',
+      'Busca semântica (RAG) com Gemini API e Qdrant',
       'Filtragem automática de artigos fora do escopo',
       'Interface para visualizar tendências de pesquisa',
     ],
@@ -76,7 +76,7 @@ export const PROJECTS = [
     width: 1312,
     height: 738,
     imageAlt: 'Página inicial da plataforma de curadoria científica.',
-    stack: 'Python, Gemini API, Pinecone, RAG',
+    stack: 'Python, Gemini API, Qdrant, RAG',
   },
   {
     id: 'centralagro',
