@@ -146,6 +146,12 @@ export const PERSONAL_PROJECTS = [
     stack: 'Python, USB',
     url: 'https://github.com/luisciaramicoli/m86rgb',
   },
+  {
+    title: 'Extensões para GNOME',
+    desc: 'Personalizam o meu Linux com visual inspirado no macOS. São 11 extensões, entre elas dock com zoom, busca flutuante, central de controle e tela de bloqueio.',
+    stack: 'JavaScript, CSS, GNOME Shell',
+    url: 'https://github.com/luisciaramicoli/gnome-macos-extensions',
+  },
 ];
 
 export const CURRENT_JOB = {
@@ -274,6 +280,19 @@ export const PRESS = [
         url: 'https://news.samsung.com/br/solve-for-tomorrow-brasil-anuncia-os-semifinalistas-da-11a-edicao',
       },
     ],
+  },
+];
+
+// Trabalhos nos anais do congresso. O de 2022 fica sem link: a página traz endereço residencial.
+export const CICFAI = [
+  {
+    title: 'Bengala multissensorial',
+    where: '16º CICFAI Jr, UNIFAI, 2023',
+    url: 'https://portal.fai.com.br/cic/cic2023/docs/anais/anais2023/cic_jr.pdf#page=209',
+  },
+  {
+    title: 'Bengala multissensorial para deficientes visuais: projeto Canna',
+    where: '15º CICFAI Jr, UNIFAI, 2022',
   },
 ];
 

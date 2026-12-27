@@ -160,7 +160,7 @@ h3 { font-size: 1.3rem; line-height: 1.2; letter-spacing: -0.015em; }
 .pubs-title { margin-top: clamp(3rem, 6vw, 5rem); }
 .press { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem clamp(1.75rem, 3vw, 3rem); margin-top: clamp(3rem, 6vw, 5rem); }
 .link-list { display: grid; gap: 1.25rem; margin-top: 1.25rem; }
-.link-list a { display: block; margin-bottom: 0.25rem; font-weight: 600; line-height: 1.4; text-decoration-color: var(--leaf); text-underline-offset: 0.25em; }
+.link-list :is(a, strong) { display: block; margin-bottom: 0.25rem; font-weight: 600; line-height: 1.4; text-decoration-color: var(--leaf); text-underline-offset: 0.25em; }
 .link-list a:hover { text-decoration-thickness: 3px; }
 .link-list.pubs { grid-template-columns: 1fr 1fr; gap: 1.5rem 3rem; }
 
@@ -247,7 +247,7 @@ h3 { font-size: 1.3rem; line-height: 1.2; letter-spacing: -0.015em; }
 
   .press { gap: 2rem; }
   .link-list, .link-list.pubs { gap: 0.5rem; margin-top: 0.5rem; }
-  .link-list a { margin: 0; padding: 0.6rem 0 0.2rem; }
+  .link-list :is(a, strong) { margin: 0; padding: 0.6rem 0 0.2rem; }
   .link-list li { padding-bottom: 0.4rem; }
 
   .contact { padding-top: 5rem; }
