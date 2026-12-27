@@ -1,13 +1,5 @@
 import { useState } from 'react';
-
-const EMAIL = 'luisgustavobonfim996@gmail.com';
-
-const LINKS = [
-  { label: 'LinkedIn', value: 'luis-ciaramicoli', href: 'https://www.linkedin.com/in/luis-ciaramicoli/' },
-  { label: 'GitHub', value: 'luisciaramicoli', href: 'https://github.com/luisciaramicoli' },
-  { label: 'WhatsApp', value: '+55 (14) 99754-7353', href: 'https://wa.me/5514997547353' },
-  { label: 'Lattes', value: 'Currículo acadêmico', href: 'https://lattes.cnpq.br/1341430292224425' },
-];
+import { EMAIL, LINKS } from '../content';
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -23,31 +15,31 @@ export default function Contact() {
   };
 
   return (
-    <section id="contato" className="section">
+    <section id="contato" className="contact">
       <div className="container">
-        <h2 className="h2">Contato</h2>
-        <p className="lead-sm">
+        <h2>Vamos conversar</h2>
+        <p className="lead">
           Estou aberto a oportunidades em desenvolvimento e pesquisa. Moro em Tupã (SP) e trabalho
           de forma remota ou híbrida.
         </p>
-
-        <div className="email-row">
-          <a href={`mailto:${EMAIL}`} className="email">{EMAIL}</a>
-          <button className="text-link" onClick={copy} aria-live="polite">
-            {copied ? 'E-mail copiado' : 'Copiar e-mail'}
-          </button>
-        </div>
-
-        <ul className="rows">
+        <a href={`mailto:${EMAIL}`} className="email">{EMAIL}</a>
+        <button className="btn" onClick={copy} aria-live="polite">
+          {copied ? 'E-mail copiado' : 'Copiar e-mail'}
+        </button>
+        <ul className="links">
           {LINKS.map((l) => (
             <li key={l.label}>
               <a href={l.href} target="_blank" rel="noopener noreferrer">
-                <span>{l.label}</span>
-                <span className="muted">{l.value}</span>
+                <strong>{l.label}</strong>
+                <span>{l.value}</span>
               </a>
             </li>
           ))}
         </ul>
+        <footer>
+          <p>&copy; {new Date().getFullYear()} Luis Ciaramicoli</p>
+          <a href="#topo">Voltar ao topo</a>
+        </footer>
       </div>
     </section>
   );
